@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="пр4.css" />
+    <title>Document</title>
+  </head>
+  <body>
+
+
+
+
+
+    <div class="snowblock"></div>
+    <p class="txt">НОВОГОДНЯЯ ОТКРЫТКА</p>
+    <div class="countdown-container">
+      <h1>До Нового Года осталось:</h1>
+      <div id="timer">
+        <span id="days">--</span> дней <span id="hours">--</span> часов
+        <span id="minutes">--</span> минут <span id="seconds">--</span> секунд
+      </div>
+
+      <div class="gir_1" id="gir"></div>
+      <button id="knopka" class="knopka">вкл/выкл герлянда</button>
+    </div>
+  </body>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function updateCountdown() {
+        const newYear = new Date("2026-01-01T00:00:00+03:00");
+        const now = new Date();
+        let distance = newYear.getTime() - now.getTime();
+
+        if (distance <= 0) {
+          document.querySelector("#timer").innerHTML =
+            "<span>Новый Год наступил!</span>";
+          clearInterval(timerInterval);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("hours").textContent = hours
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("minutes").textContent = minutes
+          .toString()
+          .padStart(2, "0");
+        document.getElementById("seconds").textContent = seconds
+          .toString()
+          .padStart(2, "0");
+      }
+
+      const timerInterval = setInterval(updateCountdown, 1000);
+    });
+    let interval = null;
+    let statusGir = false;
+    function gir() {
+      let nums = document.getElementById("gir").className;
+      document.getElementById("gir").className = "gir_1";
+      if (nums == "gir_1") {
+        document.getElementById("gir").className = "gir_2";
+      }
+      if (nums == "gir_2") {
+        document.getElementById("gir").className = "gir_3";
+      }
+      if (nums == "gir_3") {
+        document.getElementById("gir").className = "gir_1";
+      }
+    }
+    function onClickGir() {
+      let nums = document.getElementById("gir").className;
+      statusGir = !statusGir;
+      if (statusGir) {
+        gir();
+        interval = setInterval(() => gir(), 500);
+      } else {
+        if (nums == "gir_1") {
+          document.getElementById("gir").className =
+            document.getElementById("gir").className + " gir_off";
+        }
+        if (nums == "gir_2") {
+          document.getElementById("gir").className =
+            document.getElementById("gir").className + " gir_off";
+        }
+        if (nums == "gir_3") {
+          document.getElementById("gir").className =
+            document.getElementById("gir").className + " gir_off";
+        }
+        clearInterval(interval);
+      }
+    }
+    onClickGir();
+    document.getElementById("knopka").onclick = onClickGir;
+
+
+
+
+
+    
+  </script>
+</html>
